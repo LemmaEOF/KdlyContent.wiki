@@ -93,7 +93,7 @@ armorMaterial <armor material name: str> { //create a new armor material
 ```
 ```kdl
 require mod=<mod ID: str> { //will only load items inside if the specified mod is loaded
-    //put other top-level nods in here
+    //put other top-level nodes in here
 }
 ```
 
