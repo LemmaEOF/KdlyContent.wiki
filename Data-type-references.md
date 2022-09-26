@@ -29,7 +29,8 @@ block <block name: str> { //register a block
     item //children to this node are parsed as item settings (see below)
     renderLayer <render layer name: str> //sets which render layer this is on: solid, cutout, cutout_mipped, or translucent
 }
-
+```
+```kdl
 item <item name: str> { //register an item
     type <item generator type: str> //see below
     settings {
@@ -57,7 +58,8 @@ item <item name: str> { //register an item
         }
     }
 }
-
+```
+```kdl
 toolMaterial <tool material name: str> { //create a new tool material
     maxDamage <max damage: num> //how many uses the tool gets before it breaks
     miningSpeed <speed: num> //how quickly the tool mines
@@ -66,7 +68,8 @@ toolMaterial <tool material name: str> { //create a new tool material
     enchantability <enchantability: num> //chance of getting good enchants
     repairIngredient [<item id: str> ...] [tag=<tag name: str>] //items or tag used in an anvil to fix
 }
-
+```
+```kdl
 armorMaterial <armor material name: str> { //create a new armor material
     durabilityMultiplier <multiplier: num> //multiplies by 11 for head, 16 for chest, 15 for legs, 11 for feet
     durability { //manually set each piece's max damage instead of durabilityMultiplier
@@ -87,11 +90,11 @@ armorMaterial <armor material name: str> { //create a new armor material
     equipSound <sound event ID: str> //sound played when armor equipped
     repairIngredient [<item id: str> ...] [tag=<tag name: str>] //items or tag used in an anvil to fix
 }
-
+```
+```kdl
 require mod=<mod ID: str> { //will only load items inside if the specified mod is loaded
     //put other top-level nods in here
 }
-
 ```
 
 ## Generator Types
