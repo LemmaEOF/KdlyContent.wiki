@@ -129,6 +129,7 @@ type "custom" { //all child nodes are optional
         shot <function ID: str> //called when block is hit with projectile
     }
 }
+```
 
 ### Item Generator Types
 
@@ -140,9 +141,11 @@ type <tool type: str> { //any of the tool types listed above
     attackDamge <damage: num> //how much damage the tool does
     attackSpeed <speed: num> //how quickly/slowly the tool gets swung
 }
+```
 - `armor`: armor piece (**requires custom properties**)
 ```kdl
 type "armor" {
     material <material ID: str> //the material of the armor
     equipmentSlot <slot: str> //the slot this armor fits in: head, chest, legs, or feet
 }
+```
