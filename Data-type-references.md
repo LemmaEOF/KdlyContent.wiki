@@ -150,7 +150,9 @@ type "custom" { //all child nodes are optional
         removed <function ID: str> //called when block is removed by any means
         used <function ID: str> //called when block is right-clicked
         punched <function ID: str> //called when block is left-clicked
-        shot <function ID: str> //called when block is hit with projectile
+        shot <function ID: str> //called when block is hit with a projectile
+        powered <function ID: str> //called when the block is powered (not on place)
+        unpowered <function ID: str> //called when the block is unpowered (not on place)
     }
 }
 ```
