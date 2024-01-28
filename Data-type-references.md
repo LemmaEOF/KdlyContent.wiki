@@ -3,7 +3,7 @@ Here's a quick-and-dirty reference for the currently supported content types and
 ```kdl
 block <block name: str> { //register a block
     type <block generator type: str> //see below
-    settings [material=<material name: str>] [copy=<block ID: str>] { //either `material` or `copy` *must* be present
+    settings [copy=<block ID: str>] {
         //every node type in here is optional
         noCollision //will have no collision box
         nonOpaque //will not block light
@@ -16,13 +16,23 @@ block <block name: str> { //register a block
         hardness <hardness: num> //only sets block break hardness
         resistance <resistance: num>  //only sets block blast resistance
         breakInstantly //will break in a single punch like flowers
-        ticksRandomly //will have random ticking, necessary for some mods' extra custom block types
-        dynamicBounds //will have dynamic collision, necessary for some mods' extra custom block types
+        ticksRandomly [enable: bool, default true] //will have random ticking, necessary for some mods' extra custom block types
+        dynamicBounds [enable: bool, default true]  //will have dynamic collision, necessary for some mods' extra custom block types
         dropsNothing //will not roll a loot table when broken
         dropsLike <block ID: str> //will roll the loot table for the given block when broken
         drops <loot table ID: str> //will roll the given loot table when broken
+        lavaIgnitable [enable: bool, default true] //can be set on fire by nearby lava
+        liquid [enable: bool, default true] //is treated as a liquid
+        solid [enable: bool, default true] //is treated as a solid
+        nonSolid [enable: bool, default true] //is treated as a non-solid
         air //treats the block as if it's air
-        requiresTool //block must be mined with a tool (set by tags) to be broken
+        requiresTool [enable: bool, default true] //block must be mined with a tool (set by tags) to be broken
+        pistonBehavior <behavior: str> //piston behavior - must be "push", "destroy", "block", or "push_only"
+        offsetType <type: str> //model offset within block - must be "none", "xz", or "xyz"
+        disableParticlesOnBreak //will not show particles when broken
+        instrument <instrument: str> //what instrument a note block will play when placed above this block (or has a mob head on it)
+        replaceable [enable: bool, default true] //can be replaced by placing another block
+        opaque [enable: bool, default true] //will not let light through
         mapColor <map color: str> //sets the color this shows up as on a map
         collidable <collidable: bool> //whether players can collide with this block
     }
@@ -33,13 +43,13 @@ block <block name: str> { //register a block
 ```kdl
 item <item name: str> { //register an item
     type <item generator type: str> //see below
+    group <item group: str> //sets the item group this appears in
     settings {
         maxCount <max count: num> //sets how many items fit in this stack (incompatible with maxDamage)
         maxDamage <max damage: num> //sets how many hits of durability the item can take before breaking
         recipeRemainder <item ID: str> //sets what this item turns into when used in a crafting recipe
         rarity <rarity: str> //common, uncommon, rare, or epic
         fireproof //sets as fireproof like netherite
-        group <item group: str> //sets the item group this appears in
         equipmentSlot <equipment slot: str> //sets which slot this item fits in: head, chest, legs, or feet
         food { //marks as edible
             hunger <hunger: num> //how much hunger it restores
@@ -73,16 +83,16 @@ toolMaterial <tool material name: str> { //create a new tool material
 armorMaterial <armor material name: str> { //create a new armor material
     durabilityMultiplier <multiplier: num> //multiplies by 11 for head, 16 for chest, 15 for legs, 11 for feet
     durability { //manually set each piece's max damage instead of durabilityMultiplier
-        head <durability: num> //helmet's max damage
-        chest <durability: num> //chestplate's max damage
-        legs <durability: num> //leggings' max damage
-        feet <durability: num> //boots' max damage
+        helmet <durability: num> //helmet's max damage
+        chestplate <durability: num> //chestplate's max damage
+        leggings <durability: num> //leggings' max damage
+        boots <durability: num> //boots' max damage
     }
     protection { //armor points given for each piece
-        head <protection: num> //helmet's protection
-        chest <protection: num> //chestplate's protection
-        legs <protection: num> //leggings' protection
-        feet <protection: num> //boots' protection
+        helmet <protection: num> //helmet's protection
+        chestplate <protection: num> //chestplate's protection
+        leggings <protection: num> //leggings' protection
+        boots <protection: num> //boots' protection
     }
     toughness <toughness: num> //armor's armor toughness
     resistance <resistance: num> //armor's knockback resistance
@@ -122,7 +132,6 @@ type "custom" { //all child nodes are optional
     shape { //set custom collision shape
         box minX=<min x: num> minY=<min y: num> minZ=<min z: num> maxX=<max x: num> maxY=<max y: num> maxZ=<max z: num> //adds a box to shape
     }
-    pistonBehavior <behavior: str> //sets behavior when pushed by a piston: push, destroy, block, or push_only
     functions { //call mcfunctions when block is interacted with
         placed <function ID: str> //called when block is placed
         broken <function ID: str> //called when block is broken by player
