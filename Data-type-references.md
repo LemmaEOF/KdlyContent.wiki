@@ -1,5 +1,9 @@
 Here's a quick-and-dirty reference for the currently supported content types and subtypes for Kdly Content!
 
+`<>` indicate a required value, `[]` indicate an optional value.
+
+
+### Blocks
 ```kdl
 block <block name: str> { //register a block
     type <block generator type: str> //see below
@@ -10,7 +14,7 @@ block <block name: str> { //register a block
         slipperiness <slipperiness: num> //adjusts how slippery like ice
         velocityMultiplier <multiplier: num> //adjusts movement speed like soul sand
         jumpVelocityMultiplier <multiplier: num> //adjusts jump height like honey
-        sounds <sound family: str> //sets sound events the block makes
+        sounds <sound family: str> //sets sound events the block makes - see Named Properties for values
         luminance <luminance: num> //sets how much light the block gives off
         strength <strength: num> [<resistance: num>] //add resistance to have different hardness/resistance
         hardness <hardness: num> //only sets block break hardness
@@ -30,16 +34,18 @@ block <block name: str> { //register a block
         pistonBehavior <behavior: str> //piston behavior - must be "push", "destroy", "block", or "push_only"
         offsetType <type: str> //model offset within block - must be "none", "xz", or "xyz"
         disableParticlesOnBreak //will not show particles when broken
-        instrument <instrument: str> //what instrument a note block will play when placed above this block (or has a mob head on it)
+        instrument <instrument: str> //what instrument a note block will play when placed above this block (or has a mob head on it) - see Named Properties for values
         replaceable [enable: bool, default true] //can be replaced by placing another block
         opaque [enable: bool, default true] //will not let light through
-        mapColor <map color: str> //sets the color this shows up as on a map
+        mapColor <map color: str> //sets the color this shows up as on a map - see Named Properties for values
         collidable <collidable: bool> //whether players can collide with this block
     }
-    item //children to this node are parsed as item settings (see below)
+    item [group=<group ID: str>] //children to this node are parsed as item settings (see below)
     renderLayer <render layer name: str> //sets which render layer this is on: solid, cutout, cutout_mipped, or translucent
 }
 ```
+
+### Items
 ```kdl
 item <item name: str> { //register an item
     type <item generator type: str> //see below
@@ -69,6 +75,8 @@ item <item name: str> { //register an item
     }
 }
 ```
+
+### Tool Materials
 ```kdl
 toolMaterial <tool material name: str> { //create a new tool material
     maxDamage <max damage: num> //how many uses the tool gets before it breaks
@@ -79,6 +87,8 @@ toolMaterial <tool material name: str> { //create a new tool material
     repairIngredient [<item id: str> ...] [tag=<tag name: str>] //items or tag used in an anvil to fix
 }
 ```
+
+### Armor Materials
 ```kdl
 armorMaterial <armor material name: str> { //create a new armor material
     durabilityMultiplier <multiplier: num> //multiplies by 11 for head, 16 for chest, 15 for legs, 11 for feet
@@ -101,6 +111,8 @@ armorMaterial <armor material name: str> { //create a new armor material
     repairIngredient [<item id: str> ...] [tag=<tag name: str>] //items or tag used in an anvil to fix
 }
 ```
+
+### Require
 ```kdl
 require mod=<mod ID: str> { //will only load items inside if the specified mod is loaded
     //put other top-level nodes in here
