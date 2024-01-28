@@ -1,5 +1,7 @@
 There are a few different values for block settings that work off pre-defined values within code. Their names are based off things already in the game, so they will not be elaborated on here.
 
+If the order seems weird, it's the order each of these are placed in Mojang's code. Blame them, not me.
+
 ## Sound Groups
 - `wood`
 - `gravel`
